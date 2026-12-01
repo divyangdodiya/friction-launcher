@@ -1,18 +1,18 @@
 [versions]
-agp = "9.5.0"
+agp = "9.5.3"
 # Sets the Kotlin compiler for AGP's built-in Kotlin support via the Compose and serialization plugins.
 kotlin = "2.4.21"
-ksp = "2.3.12"
+ksp = "2.3.14"
 hilt = "2.60.1"
 coreKtx = "1.19.1"
 lifecycle = "2.11.0"
 activityCompose = "1.13.0"
-composeBom = "2026.09.00"
+composeBom = "2026.11.01"
 navigation = "2.10.2"
 androidxHilt = "1.4.0"
 datastore = "1.3.0"
 coroutines = "1.11.0"
-serialization = "1.12.0"
+serialization = "1.13.0"
 junit = "4.13.2"
 
 [libraries]
