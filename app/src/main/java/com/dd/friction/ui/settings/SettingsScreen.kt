@@ -43,6 +43,7 @@ import com.dd.friction.domain.model.FrictionSettings
 import com.dd.friction.domain.model.InstalledApp
 import com.dd.friction.domain.model.SearchMode
 import com.dd.friction.domain.model.SettingChange
+import com.dd.friction.domain.model.ThemeMode
 import com.dd.friction.domain.model.UnlockPhrase
 import com.dd.friction.ui.components.PlainTextButton
 import com.dd.friction.ui.model.AppItem
@@ -219,6 +220,28 @@ private fun SettingsContent(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+
+        item {
+            SectionTitle(stringResource(R.string.settings_theme_title))
+            Row(horizontalArrangement = Arrangement.spacedBy(20.dp)) {
+                ThemeMode.entries.forEach { mode ->
+                    val selected = mode == settings.themeMode
+                    Text(
+                        text = stringResource(mode.labelRes()),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onBackground
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier
+                            .clickable(role = Role.RadioButton) { onRequest(SettingChange.Theme(mode)) }
+                            .padding(vertical = 8.dp),
+                    )
+                }
+            }
         }
 
         item {
@@ -419,6 +442,13 @@ private fun SearchMode.labelRes(): Int = when (this) {
 }
 
 @StringRes
+private fun ThemeMode.labelRes(): Int = when (this) {
+    ThemeMode.System -> R.string.theme_mode_system
+    ThemeMode.Light -> R.string.theme_mode_light
+    ThemeMode.Dark -> R.string.theme_mode_dark
+}
+
+@StringRes
 private fun SearchMode.descriptionRes(): Int = when (this) {
     SearchMode.Exact -> R.string.search_mode_exact_desc
     SearchMode.Smart -> R.string.search_mode_smart_desc
@@ -437,5 +467,5 @@ private fun SettingChange.description(): String = when (this) {
         stringResource(mode.labelRes()),
         stringResource(mode.descriptionRes()),
     )
-    is SettingChange.AddDistraction, is SettingChange.RemoveHomeApp -> ""
+    is SettingChange.AddDistraction, is SettingChange.RemoveHomeApp, is SettingChange.Theme -> ""
 }
