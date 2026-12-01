@@ -11,6 +11,7 @@ data class FrictionSettings(
      */
     val homePackages: List<String> = emptyList(),
     val searchMode: SearchMode = SearchMode.DEFAULT,
+    val themeMode: ThemeMode = ThemeMode.DEFAULT,
 ) {
     companion object {
         const val DEFAULT_DELAY_SECONDS = 15

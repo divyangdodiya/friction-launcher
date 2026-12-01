@@ -130,4 +130,15 @@ shot 08-home-again
 assert_alive "return home"
 endlog
 
+log "System dark mode repaints the launcher"
+# The default theme follows the phone, so flipping night mode recreates the activity in dark.
+adb shell cmd uimode night yes
+sleep 3
+assert_alive "switch to dark mode"
+shot 09-home-dark
+adb shell cmd uimode night no
+sleep 3
+assert_alive "switch back to light mode"
+endlog
+
 echo "Smoke test passed."

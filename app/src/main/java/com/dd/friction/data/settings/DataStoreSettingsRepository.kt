@@ -14,6 +14,7 @@ import com.dd.friction.di.IoDispatcher
 import com.dd.friction.domain.model.FrictionSettings
 import com.dd.friction.domain.model.SearchMode
 import com.dd.friction.domain.model.SettingChange
+import com.dd.friction.domain.model.ThemeMode
 import com.dd.friction.domain.model.withChange
 import com.dd.friction.domain.repository.SettingsRepository
 import kotlinx.coroutines.CoroutineDispatcher
@@ -63,6 +64,9 @@ class DataStoreSettingsRepository @Inject constructor(
             searchMode = this[Keys.SEARCH_MODE]
                 ?.let { stored -> SearchMode.entries.firstOrNull { it.name == stored } }
                 ?: defaults.searchMode,
+            themeMode = this[Keys.THEME_MODE]
+                ?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } }
+                ?: defaults.themeMode,
         )
     }
 
@@ -73,6 +77,7 @@ class DataStoreSettingsRepository @Inject constructor(
         this[Keys.SHOW_ICONS] = settings.showIcons
         this[Keys.HOME_PACKAGES] = settings.homePackages.joinToString(LIST_SEPARATOR)
         this[Keys.SEARCH_MODE] = settings.searchMode.name
+        this[Keys.THEME_MODE] = settings.themeMode.name
     }
 
     // Package names never contain commas, so a joined string keeps the order a Set would lose.
@@ -86,6 +91,7 @@ class DataStoreSettingsRepository @Inject constructor(
         val SHOW_ICONS = booleanPreferencesKey("show_icons")
         val HOME_PACKAGES = stringPreferencesKey("home_packages")
         val SEARCH_MODE = stringPreferencesKey("search_mode")
+        val THEME_MODE = stringPreferencesKey("theme_mode")
     }
 
     private companion object {

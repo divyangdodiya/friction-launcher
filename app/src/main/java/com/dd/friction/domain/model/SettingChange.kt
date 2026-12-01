@@ -10,6 +10,7 @@ sealed interface SettingChange {
     data class AddHomeApp(val packageName: String, val label: String) : SettingChange
     data class RemoveHomeApp(val packageName: String) : SettingChange
     data class Search(val mode: SearchMode) : SettingChange
+    data class Theme(val mode: ThemeMode) : SettingChange
 
     /**
      * Adding friction is free; removing it requires typing [UnlockPhrase]. This keeps a weak
@@ -25,6 +26,8 @@ sealed interface SettingChange {
         is AddHomeApp -> packageName in current.distractionPackages && packageName !in current.homePackages
         is RemoveHomeApp -> false
         is Search -> mode.frictionLevel < current.searchMode.frictionLevel
+        // Light and dark are both plain black and white, so neither is easier on the habit.
+        is Theme -> false
     }
 }
 
@@ -41,4 +44,5 @@ fun FrictionSettings.withChange(change: SettingChange): FrictionSettings = when 
     }
     is SettingChange.RemoveHomeApp -> copy(homePackages = homePackages - change.packageName)
     is SettingChange.Search -> copy(searchMode = change.mode)
+    is SettingChange.Theme -> copy(themeMode = change.mode)
 }

@@ -45,6 +45,10 @@
     <string name="search_mode_exact_desc">Every app needs its full name.</string>
     <string name="search_mode_smart_desc">Part of a name finds normal apps. Distractions need their full name.</string>
     <string name="search_mode_free_desc">Part of a name finds any app, including distractions.</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="theme_mode_system">System</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="theme_mode_dark">Dark</string>
     <string name="settings_intention">Ask why I am opening a distraction</string>
     <string name="settings_icons">Show app icons (grayscale)</string>
     <string name="settings_distractions_title">Distractions</string>

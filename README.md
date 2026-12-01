@@ -33,6 +33,9 @@ Most digital wellbeing tools block apps and get switched off. Friction takes a d
 - You must write why you are opening it, at least three words
 - The big button is *Never mind*; *Open anyway* stays small
 
+**Appearance**
+- Light, Dark or System theme (System follows your phone). Both stay black and white
+
 **Friction against yourself**
 - Shortening the wait, turning off the question, loosening search, showing icons, removing a distraction or pinning one to home all require typing *I choose distraction over focus*
 
