@@ -6,6 +6,10 @@
 
 A minimal Android launcher that makes distracting apps slow and awkward to reach.
 
+**Website:** [divyangdodiya.github.io/friction-launcher](https://divyangdodiya.github.io/friction-launcher/) · **Download:** [latest APK](https://github.com/divyangdodiya/friction-launcher/releases/latest)
+
+Friction is a free, open-source minimalist launcher for digital wellbeing and reducing screen time. Instead of an app blocker, it puts a countdown and a typed reason in front of distracting apps.
+
 Most digital wellbeing tools block apps and get switched off. Friction takes a different approach: everything still works, but the habitual path to a time sink gets longer, plainer and more deliberate, while the apps you actually need stay one tap away.
 
 ## Screenshots
@@ -100,6 +104,10 @@ Without these secrets (for example, on pull requests from forks) CI still builds
 ## Limits
 
 A launcher cannot block apps opened from notifications, the recents screen or another launcher, and you can always switch launchers in system settings. Friction raises the cost of the habitual path; it does not lock the phone.
+
+## Website
+
+The project page is plain HTML in [`docs/`](docs/) and is served by GitHub Pages from the `main` branch. It reuses the screenshots in `docs/screenshots/`; `docs/assets/` holds smaller WebP copies and the 1200x630 social preview image.
 
 ## Contributing
 
