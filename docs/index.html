@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Friction Launcher: a minimal Android launcher that slows down distracting apps</title>
+  <meta name="description" content="Friction is a free, open-source minimalist Android launcher for digital wellbeing. Distracting apps sit behind a countdown and a typed reason, while the apps you need stay one tap away. No internet permission, no tracking.">
+  <link rel="canonical" href="https://divyangdodiya.github.io/friction-launcher/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Google Search Console: paste the verification meta tag here if you verify with the HTML tag method. -->
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Friction Launcher">
+  <meta property="og:title" content="Friction: a minimal Android launcher that slows down distracting apps">
+  <meta property="og:description" content="Free and open source. Distracting apps sit behind a countdown and a typed reason, while the apps you need stay one tap away.">
+  <meta property="og:url" content="https://divyangdodiya.github.io/friction-launcher/">
+  <meta property="og:image" content="https://divyangdodiya.github.io/friction-launcher/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Friction launcher home screen and the gate that asks why you are opening an app">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Friction: a minimal Android launcher that slows down distracting apps">
+  <meta name="twitter:description" content="Free and open source. A countdown and a typed reason before any distraction, with your essential apps one tap away.">
+  <meta name="twitter:image" content="https://divyangdodiya.github.io/friction-launcher/assets/og-image.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Friction",
+    "alternateName": "Friction Launcher",
+    "description": "A minimal Android launcher that makes distracting apps slow and awkward to reach, while the apps you need stay one tap away.",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Android 8.0 or later",
+    "url": "https://divyangdodiya.github.io/friction-launcher/",
+    "downloadUrl": "https://github.com/divyangdodiya/friction-launcher/releases/latest",
+    "codeRepository": "https://github.com/divyangdodiya/friction-launcher",
+    "license": "https://www.apache.org/licenses/LICENSE-2.0",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "author": { "@type": "Person", "name": "Divyang Dodiya" },
+    "screenshot": [
+      "https://divyangdodiya.github.io/friction-launcher/assets/1-home.webp",
+      "https://divyangdodiya.github.io/friction-launcher/assets/3-gate.webp"
+    ]
+  }
+  </script>
+
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --fg: #000; --muted: #555; --line: #ddd; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; --muted: #a8a8a8; --line: #2a2a2a; } }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    a { color: inherit; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header { padding: 72px 0 40px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .brand img { width: 36px; height: 36px; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 28px 0 16px; letter-spacing: -0.02em; }
+    .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-block; padding: 14px 22px; border: 2px solid var(--fg); text-decoration: none; font-weight: 600; }
+    .btn.primary { background: var(--fg); color: var(--bg); }
+    .note { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
+    section { padding: 48px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.1rem; margin: 0 0 6px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+    figure { margin: 0; }
+    figure img { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
+    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
+    .grid p { margin: 0; color: var(--muted); }
+    .reminders { font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.4; }
+    ol { padding-left: 22px; }
+    li { margin-bottom: 8px; }
+    details { border-bottom: 1px solid var(--line); padding: 14px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { color: var(--muted); margin: 10px 0 0; }
+    footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <div class="brand"><img src="favicon.svg" alt="" width="36" height="36"> Friction</div>
+    <h1>A minimal Android launcher that makes distracting apps slow and awkward to reach.</h1>
+    <p class="lead">Most digital wellbeing apps block things and get switched off. Friction keeps everything working, but the habitual path to a time sink gets longer, plainer and more deliberate, while the apps you need stay one tap away.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/divyangdodiya/friction-launcher/releases/latest">Download the APK</a>
+      <a class="btn" href="https://github.com/divyangdodiya/friction-launcher">View source on GitHub</a>
+    </div>
+    <p class="note">Free and open source (Apache 2.0). Android 8.0 or later. No internet permission, no ads, no accounts.</p>
+  </header>
+
+  <main>
+    <section class="wrap" aria-labelledby="screens">
+      <h2 id="screens">How it looks</h2>
+      <div class="shots">
+        <figure><img src="assets/1-home.webp" width="420" height="934" alt="Friction home screen with clock, hard reminders and three quick-access apps" loading="lazy"><figcaption>Home: clock, reminders and only the apps you need.</figcaption></figure>
+        <figure><img src="assets/2-menu.webp" width="420" height="934" alt="Shuffled text-only app menu with search" loading="lazy"><figcaption>Menu: shuffled, text only, so muscle memory never forms.</figcaption></figure>
+        <figure><img src="assets/3-gate.webp" width="420" height="934" alt="Gate asking why you are opening Chrome, with a countdown" loading="lazy"><figcaption>Gate: a countdown and a reason before any distraction.</figcaption></figure>
+        <figure><img src="assets/4-settings.webp" width="420" height="934" alt="Settings for home apps, wait time and the distraction list" loading="lazy"><figcaption>Settings: lowering friction needs confirmation.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="features">
+      <h2 id="features">What it does</h2>
+      <div class="grid">
+        <div><h3>A calm home screen</h3><p>Clock, date, a count of distraction apps opened today and up to five apps of your choice, one tap away.</p></div>
+        <div><h3>Hard reminders</h3><p class="reminders">Grind. No excuses. Put the food down. Chug water. Now. Get up. Walk.</p></div>
+        <div><h3>A shuffled, plain menu</h3><p>Every other app in a text grid that reshuffles on every visit. Distractions only show up when you type their full name.</p></div>
+        <div><h3>The gate</h3><p>Opening a distraction starts a 5 to 60 second countdown and asks you to write why, in at least three words. The big button is Never mind.</p></div>
+        <div><h3>Friction against yourself</h3><p>Shortening the wait or removing a distraction means typing "I choose distraction over focus".</p></div>
+        <div><h3>Private by design</h3><p>No internet permission, no analytics, no accounts. Settings stay on your phone and your typed reasons are never saved.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="install">
+      <h2 id="install">Install</h2>
+      <ol>
+        <li>On your phone, download the latest <code>friction-*.apk</code> from <a href="https://github.com/divyangdodiya/friction-launcher/releases/latest">GitHub Releases</a>.</li>
+        <li>Allow your browser to install unknown apps when prompted, then install.</li>
+        <li>Press the home button and choose Friction as your default home app, or go to Settings, Apps, Default apps, Home app.</li>
+      </ol>
+      <p class="note">New releases install over the old one and keep your settings.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="faq">
+      <h2 id="faq">Questions</h2>
+      <details><summary>Does Friction block apps?</summary><p>No. Every app still opens. Friction adds a wait, a reason and a plainer path, which is often enough to break a habit without the urge to uninstall a blocker.</p></details>
+      <details><summary>Is it free?</summary><p>Yes. Friction is free and open source under the Apache 2.0 license, with no ads or in-app purchases.</p></details>
+      <details><summary>Does it collect my data?</summary><p>No. The app has no internet permission at all. Its only permission is expanding the status bar for the swipe-down gesture.</p></details>
+      <details><summary>Can I get around it?</summary><p>Yes. A launcher cannot block apps opened from notifications, recents or another launcher. Friction raises the cost of the habitual path; it does not lock the phone.</p></details>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>Friction is made by Divyang Dodiya. <a href="https://github.com/divyangdodiya/friction-launcher">Source code</a> · <a href="https://github.com/divyangdodiya/friction-launcher/issues">Report an issue</a> · <a href="https://github.com/divyangdodiya/friction-launcher/blob/main/LICENSE">Apache 2.0 license</a></p>
+  </footer>
+</body>
+</html>
