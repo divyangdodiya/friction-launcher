@@ -7,7 +7,8 @@
   <meta name="description" content="Friction is a free, open-source minimalist Android launcher for digital wellbeing. Distracting apps sit behind a countdown and a typed reason, while the apps you need stay one tap away. No internet permission, no tracking.">
   <link rel="canonical" href="https://divyangdodiya.github.io/friction-launcher/">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Google Search Console: paste the verification meta tag here if you verify with the HTML tag method. -->
 
@@ -49,95 +50,375 @@
   </script>
 
   <style>
-    :root { color-scheme: light dark; --bg: #fff; --fg: #000; --muted: #555; --line: #ddd; }
-    @media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; --muted: #a8a8a8; --line: #2a2a2a; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    a { color: inherit; }
-    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-    header { padding: 72px 0 40px; }
-    .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; }
-    .brand img { width: 36px; height: 36px; }
-    h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; margin: 28px 0 16px; letter-spacing: -0.02em; }
-    .lead { font-size: 1.2rem; color: var(--muted); max-width: 640px; margin: 0 0 32px; }
-    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-block; padding: 14px 22px; border: 2px solid var(--fg); text-decoration: none; font-weight: 600; }
+    :root {
+      color-scheme: light dark;
+      --bg: #ffffff; --bg-soft: #f6f6f4; --fg: #0a0a0a; --muted: #5c5c5c; --faint: #8a8a8a;
+      --line: #e7e7e4; --card: #ffffff; --nav: rgba(255,255,255,0.82);
+      --frame: #0a0a0a; --shadow: 0 30px 60px -20px rgba(0,0,0,0.28), 0 18px 36px -18px rgba(0,0,0,0.22);
+      --radius: 20px; --max: 1180px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #050505; --bg-soft: #0e0e0e; --fg: #f5f5f3; --muted: #a3a3a0; --faint: #77776f;
+        --line: #1f1f1f; --card: #0c0c0c; --nav: rgba(5,5,5,0.78);
+        --frame: #1c1c1c; --shadow: 0 30px 70px -20px rgba(0,0,0,0.9), 0 0 0 1px #262626;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px; line-height: 1.7; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-underline-offset: 3px; }
+    .wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 32px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--fg); color: var(--bg); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+    .skip:focus { left: 16px; }
+
+    /* Top bar: fixed height and padding so the logo always has room */
+    .nav { position: sticky; top: 0; z-index: 50; background: var(--nav); border-bottom: 1px solid var(--line);
+      -webkit-backdrop-filter: saturate(180%) blur(14px); backdrop-filter: saturate(180%) blur(14px); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; flex: none; }
+    .nav ul { display: flex; align-items: center; gap: 32px; list-style: none; margin: 0; padding: 0; font-size: 0.95rem; }
+    .nav ul a { text-decoration: none; color: var(--muted); }
+    .nav ul a:hover { color: var(--fg); }
+    .nav .btn { padding: 10px 18px; font-size: 0.92rem; }
+
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px; font-weight: 600; font-size: 1rem;
+      text-decoration: none; border: 1.5px solid var(--fg); transition: transform .15s ease, opacity .15s ease; line-height: 1; }
+    .btn:hover { transform: translateY(-1px); }
     .btn.primary { background: var(--fg); color: var(--bg); }
-    .note { color: var(--muted); font-size: 0.9rem; margin-top: 14px; }
-    section { padding: 48px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 1.7rem; margin: 0 0 20px; letter-spacing: -0.01em; }
-    h3 { font-size: 1.1rem; margin: 0 0 6px; }
-    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-    figure { margin: 0; }
-    figure img { width: 100%; height: auto; border: 1px solid var(--line); display: block; }
-    figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 8px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 28px; }
-    .grid p { margin: 0; color: var(--muted); }
-    .reminders { font-weight: 900; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.4; }
-    ol { padding-left: 22px; }
-    li { margin-bottom: 8px; }
-    details { border-bottom: 1px solid var(--line); padding: 14px 0; }
-    summary { cursor: pointer; font-weight: 600; }
-    details p { color: var(--muted); margin: 10px 0 0; }
-    footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    .btn.ghost { color: var(--fg); background: var(--bg); border-color: var(--line); }
+    .btn.ghost:hover { border-color: var(--fg); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--fg); }
+
+    /* Hero */
+    .hero { padding: 80px 0 120px; overflow: hidden; }
+    .hero .wrap { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -0.035em; margin: 22px 0 26px; font-weight: 800; }
+    .hero .lead { font-size: 1.25rem; line-height: 1.65; color: var(--muted); max-width: 34em; margin: 0 0 40px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 14px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 36px 0 0; padding: 0; list-style: none; color: var(--muted); font-size: 0.95rem; }
+    .facts li { display: inline-flex; align-items: center; gap: 8px; }
+    .facts svg { width: 18px; height: 18px; flex: none; }
+
+    .phones { position: relative; height: 640px; }
+    .phone { position: absolute; width: 290px; border-radius: 46px; padding: 10px; background: var(--frame); box-shadow: var(--shadow); }
+    .phone img { width: 100%; height: auto; border-radius: 36px; }
+    .phones .front { right: 150px; top: 0; z-index: 2; }
+    .phones .back { right: 0; top: 70px; transform: rotate(5deg); opacity: 0.96; }
+
+    /* Sections */
+    section { padding: 128px 0; }
+    section.soft { background: var(--bg-soft); }
+    .head { max-width: 720px; margin: 0 0 64px; }
+    .head.center { margin-left: auto; margin-right: auto; text-align: center; }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; margin: 16px 0 18px; font-weight: 800; }
+    .head p { font-size: 1.15rem; color: var(--muted); margin: 0; }
+    h3 { font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; margin: 0 0 10px; font-weight: 700; }
+
+    /* How it works: alternating rows */
+    .step { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
+    .step + .step { margin-top: 128px; }
+    .step:nth-child(odd) .copy { order: 2; }
+    .step .copy { max-width: 30em; }
+    .step .num { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; color: var(--faint); }
+    .step h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.025em; margin: 12px 0 18px; line-height: 1.15; }
+    .step p { color: var(--muted); margin: 0 0 14px; }
+    .step ul { margin: 20px 0 0; padding: 0; list-style: none; }
+    .step li { position: relative; padding-left: 28px; margin-bottom: 10px; color: var(--muted); }
+    .step li::before { content: ""; position: absolute; left: 4px; top: 0.72em; width: 10px; height: 2px; background: var(--fg); }
+    .step .shot { display: flex; justify-content: center; }
+    .step .phone { position: static; width: 300px; }
+
+    /* Reminders band */
+    .band { background: #000; color: #fff; padding: 120px 0; text-align: center; }
+    .band .eyebrow { color: #a3a3a0; }
+    .band .eyebrow::before { background: #fff; }
+    .band img { width: min(640px, 100%); height: auto; margin: 36px auto 32px; }
+    .band p { color: #a3a3a0; max-width: 34em; margin: 0 auto; font-size: 1.1rem; }
+
+    /* Feature cards */
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px 32px; }
+    .card .icon { width: 48px; height: 48px; border-radius: 14px; border: 1px solid var(--line); display: grid; place-items: center; margin-bottom: 24px; }
+    .card .icon svg { width: 22px; height: 22px; }
+    .card p { color: var(--muted); margin: 0; font-size: 1rem; line-height: 1.65; }
+
+    /* Install */
+    .install { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: s; list-style: none; padding: 0; margin: 0; }
+    .install li { border-top: 2px solid var(--fg); padding-top: 28px; counter-increment: s; color: var(--muted); font-size: 1.02rem; }
+    .install li::before { content: "0" counter(s); display: block; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.1em; color: var(--fg); margin-bottom: 14px; }
+    .install strong { color: var(--fg); display: block; font-size: 1.15rem; margin-bottom: 8px; }
+    .note { color: var(--faint); font-size: 0.95rem; margin: 40px 0 0; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; background: var(--bg-soft); border: 1px solid var(--line); padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+
+    /* FAQ */
+    .faq { max-width: 820px; margin: 0 auto; }
+    details { border-bottom: 1px solid var(--line); }
+    details:first-child { border-top: 1px solid var(--line); }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px 0; font-weight: 600; font-size: 1.15rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-weight: 400; font-size: 1.6rem; line-height: 1; color: var(--muted); transition: transform .2s ease; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin: -8px 0 28px; max-width: 40em; }
+
+    /* Final call to action */
+    .final { text-align: center; }
+    .final .box { border: 1px solid var(--line); border-radius: 32px; padding: 96px 32px; background: var(--bg-soft); }
+    .final h2 { margin-top: 0; }
+    .final p { color: var(--muted); font-size: 1.15rem; max-width: 32em; margin: 0 auto 40px; }
+    .final .cta { justify-content: center; }
+
+    footer { border-top: 1px solid var(--line); padding: 48px 0 64px; color: var(--muted); font-size: 0.95rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 24px; }
+    footer nav a { text-decoration: none; }
+    footer nav a:hover { color: var(--fg); }
+
+    :focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; border-radius: 6px; }
+
+    @media (max-width: 1024px) {
+      .hero .wrap { grid-template-columns: 1fr; gap: 56px; }
+      .phones { height: 560px; max-width: 520px; margin: 0 auto; width: 100%; }
+      .phones .front { right: auto; left: 0; }
+      .phone { width: 250px; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .step { gap: 56px; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 17px; }
+      .wrap { padding: 0 22px; }
+      .nav ul li.link { display: none; }
+      .nav .wrap { height: 68px; }
+      .hero { padding: 64px 0 80px; }
+      .hero .lead { font-size: 1.12rem; }
+      section, .band { padding: 88px 0; }
+      .head { margin-bottom: 44px; }
+      .phones { height: 470px; }
+      .phone { width: 210px; border-radius: 36px; padding: 8px; }
+      .phone img { border-radius: 28px; }
+      .phones .back { top: 50px; right: 0; }
+      .step { grid-template-columns: 1fr; gap: 40px; }
+      .step:nth-child(odd) .copy { order: 0; }
+      .step + .step { margin-top: 88px; }
+      .step .phone { width: 240px; }
+      .cards, .install { grid-template-columns: 1fr; }
+      .final .box { padding: 64px 22px; border-radius: 24px; }
+      footer .wrap { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
   </style>
 </head>
 <body>
-  <header class="wrap">
-    <div class="brand"><img src="favicon.svg" alt="" width="36" height="36"> Friction</div>
-    <h1>A minimal Android launcher that makes distracting apps slow and awkward to reach.</h1>
-    <p class="lead">Most digital wellbeing apps block things and get switched off. Friction keeps everything working, but the habitual path to a time sink gets longer, plainer and more deliberate, while the apps you need stay one tap away.</p>
-    <div class="cta">
-      <a class="btn primary" href="https://github.com/divyangdodiya/friction-launcher/releases/latest">Download the APK</a>
-      <a class="btn" href="https://github.com/divyangdodiya/friction-launcher">View source on GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Friction home"><img src="favicon.svg" alt="" width="38" height="38"><span>Friction</span></a>
+      <nav aria-label="Main">
+        <ul>
+          <li class="link"><a href="#how">How it works</a></li>
+          <li class="link"><a href="#features">Features</a></li>
+          <li class="link"><a href="#install">Install</a></li>
+          <li class="link"><a href="#faq">FAQ</a></li>
+          <li><a class="btn primary" href="https://github.com/divyangdodiya/friction-launcher/releases/latest">Download</a></li>
+        </ul>
+      </nav>
     </div>
-    <p class="note">Free and open source (Apache 2.0). Android 8.0 or later. No internet permission, no ads, no accounts.</p>
   </header>
 
-  <main>
-    <section class="wrap" aria-labelledby="screens">
-      <h2 id="screens">How it looks</h2>
-      <div class="shots">
-        <figure><img src="assets/1-home.webp" width="420" height="934" alt="Friction home screen with clock, hard reminders and three quick-access apps" loading="lazy"><figcaption>Home: clock, reminders and only the apps you need.</figcaption></figure>
-        <figure><img src="assets/2-menu.webp" width="420" height="934" alt="Shuffled text-only app menu with search" loading="lazy"><figcaption>Menu: shuffled, text only, so muscle memory never forms.</figcaption></figure>
-        <figure><img src="assets/3-gate.webp" width="420" height="934" alt="Gate asking why you are opening Chrome, with a countdown" loading="lazy"><figcaption>Gate: a countdown and a reason before any distraction.</figcaption></figure>
-        <figure><img src="assets/4-settings.webp" width="420" height="934" alt="Settings for home apps, wait time and the distraction list" loading="lazy"><figcaption>Settings: lowering friction needs confirmation.</figcaption></figure>
+  <main id="main">
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Free, open-source Android launcher</span>
+          <h1 id="title">The Android launcher that makes distractions slow.</h1>
+          <p class="lead">Most digital wellbeing apps block things and get switched off. Friction keeps every app working, but the habitual path to a time sink gets longer, plainer and more deliberate, while the apps you need stay one tap away.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/divyangdodiya/friction-launcher/releases/latest">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+              Download the APK
+            </a>
+            <a class="btn ghost" href="https://github.com/divyangdodiya/friction-launcher">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+          <ul class="facts">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Android 8.0 or later</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No internet permission</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No ads, no accounts</li>
+          </ul>
+        </div>
+        <div class="phones">
+          <div class="phone back"><img src="assets/3-gate.webp" width="720" height="1601" alt="Friction's gate asking why you are opening Chrome, with a countdown"></div>
+          <div class="phone front"><img src="assets/1-home.webp" width="720" height="1601" alt="Friction home screen with clock, hard reminders and three quick-access apps" fetchpriority="high"></div>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="features">
-      <h2 id="features">What it does</h2>
-      <div class="grid">
-        <div><h3>A calm home screen</h3><p>Clock, date, a count of distraction apps opened today and up to five apps of your choice, one tap away.</p></div>
-        <div><h3>Hard reminders</h3><p class="reminders">Grind. No excuses. Put the food down. Chug water. Now. Get up. Walk.</p></div>
-        <div><h3>A shuffled, plain menu</h3><p>Every other app in a text grid that reshuffles on every visit. Distractions only show up when you type their full name.</p></div>
-        <div><h3>The gate</h3><p>Opening a distraction starts a 5 to 60 second countdown and asks you to write why, in at least three words. The big button is Never mind.</p></div>
-        <div><h3>Friction against yourself</h3><p>Shortening the wait or removing a distraction means typing "I choose distraction over focus".</p></div>
-        <div><h3>Private by design</h3><p>No internet permission, no analytics, no accounts. Settings stay on your phone and your typed reasons are never saved.</p></div>
+    <section class="soft" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">How it works</span>
+          <h2 id="how-title">Everything still works. The easy path just disappears.</h2>
+          <p>Three small changes to your home screen break the reflex of opening a time sink, without the urge to uninstall a blocker.</p>
+        </div>
+
+        <div class="step">
+          <div class="copy">
+            <span class="num">01 · HOME</span>
+            <h3>A calm home screen with only what you need</h3>
+            <p>Clock, date, a count of distraction apps opened today and up to five apps of your choice, one tap away.</p>
+            <ul>
+              <li>Your dialer, SMS app and WhatsApp by default</li>
+              <li>Swipe up for the menu, swipe down for notifications</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="assets/1-home.webp" width="720" height="1601" alt="Home screen with clock, reminders and three apps" loading="lazy"></div></div>
+        </div>
+
+        <div class="step">
+          <div class="copy">
+            <span class="num">02 · MENU</span>
+            <h3>A plain menu that never lets muscle memory form</h3>
+            <p>Every other app sits in a text grid that reshuffles on every visit. Distractions only appear when you type their full name.</p>
+            <ul>
+              <li>Smart, Exact or Free search</li>
+              <li>Grayscale icons in results, distractions marked with a dot</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="assets/2-menu.webp" width="720" height="1601" alt="Shuffled text-only app menu with search" loading="lazy"></div></div>
+        </div>
+
+        <div class="step">
+          <div class="copy">
+            <span class="num">03 · GATE</span>
+            <h3>A pause and a reason before every distraction</h3>
+            <p>Opening a distraction starts a 5 to 60 second countdown that restarts if you leave, and asks you to write why in at least three words.</p>
+            <ul>
+              <li>The big button is Never mind</li>
+              <li>Open anyway stays small</li>
+            </ul>
+          </div>
+          <div class="shot"><div class="phone"><img src="assets/3-gate.webp" width="720" height="1601" alt="Gate asking why you are opening Chrome, with a countdown" loading="lazy"></div></div>
+        </div>
       </div>
     </section>
 
-    <section class="wrap" aria-labelledby="install">
-      <h2 id="install">Install</h2>
-      <ol>
-        <li>On your phone, download the latest <code>friction-*.apk</code> from <a href="https://github.com/divyangdodiya/friction-launcher/releases/latest">GitHub Releases</a>.</li>
-        <li>Allow your browser to install unknown apps when prompted, then install.</li>
-        <li>Press the home button and choose Friction as your default home app, or go to Settings, Apps, Default apps, Home app.</li>
-      </ol>
-      <p class="note">New releases install over the old one and keep your settings.</p>
+    <section class="band" aria-labelledby="remind-title">
+      <div class="wrap">
+        <span class="eyebrow" id="remind-title">Hard reminders on your home screen</span>
+        <img src="assets/reminders.webp" width="1320" height="474" alt="Grind. No excuses. Put the food down. Chug water. Now. Get up. Walk." loading="lazy">
+        <p>Short, blunt lines in a distressed type, right where your thumb lands every time you unlock your phone.</p>
+      </div>
     </section>
 
-    <section class="wrap" aria-labelledby="faq">
-      <h2 id="faq">Questions</h2>
-      <details><summary>Does Friction block apps?</summary><p>No. Every app still opens. Friction adds a wait, a reason and a plainer path, which is often enough to break a habit without the urge to uninstall a blocker.</p></details>
-      <details><summary>Is it free?</summary><p>Yes. Friction is free and open source under the Apache 2.0 license, with no ads or in-app purchases.</p></details>
-      <details><summary>Does it collect my data?</summary><p>No. The app has no internet permission at all. Its only permission is expanding the status bar for the swipe-down gesture.</p></details>
-      <details><summary>Can I get around it?</summary><p>Yes. A launcher cannot block apps opened from notifications, recents or another launcher. Friction raises the cost of the habitual path; it does not lock the phone.</p></details>
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="head center">
+          <span class="eyebrow">Features</span>
+          <h2 id="features-title">Small on purpose. Strict where it counts.</h2>
+          <p>Black and white, offline and built so the easy way out takes effort.</p>
+        </div>
+        <div class="cards">
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+            <h3>Countdown gate</h3>
+            <p>A 5 to 60 second wait before any app you mark as a distraction, restarting if you leave.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13 7 4 4"/></svg></div>
+            <h3>Say why</h3>
+            <p>Write at least three words about why you are opening it. Your reasons are never saved.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div>
+            <h3>Shuffled menu</h3>
+            <p>A text-only app grid that changes order every visit, with full-name search for distractions.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+            <h3>Friction against yourself</h3>
+            <p>Shortening the wait or removing a distraction means typing "I choose distraction over focus".</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></div>
+            <h3>Light, Dark or System</h3>
+            <p>Follows your phone's theme, and both modes stay strictly black and white.</p>
+          </div>
+          <div class="card">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/></svg></div>
+            <h3>Private by design</h3>
+            <p>No internet permission, no analytics, no accounts. Settings stay on your phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <div class="head">
+          <span class="eyebrow">Install</span>
+          <h2 id="install-title">Set up in under a minute</h2>
+          <p>Friction is distributed as a signed APK on GitHub Releases.</p>
+        </div>
+        <ol class="install">
+          <li><strong>Download</strong>On your phone, get the latest <code>friction-*.apk</code> from <a href="https://github.com/divyangdodiya/friction-launcher/releases/latest">GitHub Releases</a>.</li>
+          <li><strong>Install</strong>Allow your browser to install unknown apps when prompted, then install.</li>
+          <li><strong>Make it home</strong>Press the home button and choose Friction, or go to Settings, Apps, Default apps, Home app.</li>
+        </ol>
+        <p class="note">New releases install over the old one and keep your settings.</p>
+      </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <div class="head center">
+          <span class="eyebrow">FAQ</span>
+          <h2 id="faq-title">Questions</h2>
+        </div>
+        <div class="faq">
+          <details><summary>Does Friction block apps?</summary><p>No. Every app still opens. Friction adds a wait, a reason and a plainer path, which is often enough to break a habit without the urge to uninstall a blocker.</p></details>
+          <details><summary>Is it free?</summary><p>Yes. Friction is free and open source under the Apache 2.0 license, with no ads or in-app purchases.</p></details>
+          <details><summary>Does it collect my data?</summary><p>No. The app has no internet permission at all. Its only permission is expanding the status bar for the swipe-down gesture.</p></details>
+          <details><summary>Can I get around it?</summary><p>Yes. A launcher cannot block apps opened from notifications, recents or another launcher. Friction raises the cost of the habitual path; it does not lock the phone.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="final-title">
+      <div class="wrap">
+        <div class="box">
+          <h2 id="final-title">Make the next scroll a choice.</h2>
+          <p>Free, open source and offline. Install it in a minute and switch back any time.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://github.com/divyangdodiya/friction-launcher/releases/latest">Download the APK</a>
+            <a class="btn ghost" href="https://github.com/divyangdodiya/friction-launcher">View on GitHub</a>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <p>Friction is made by Divyang Dodiya. <a href="https://github.com/divyangdodiya/friction-launcher">Source code</a> · <a href="https://github.com/divyangdodiya/friction-launcher/issues">Report an issue</a> · <a href="https://github.com/divyangdodiya/friction-launcher/blob/main/LICENSE">Apache 2.0 license</a></p>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="./"><img src="favicon.svg" alt="" width="32" height="32"><span>Friction</span></a>
+      <nav aria-label="Footer">
+        <a href="https://github.com/divyangdodiya/friction-launcher">Source code</a>
+        <a href="https://github.com/divyangdodiya/friction-launcher/issues">Report an issue</a>
+        <a href="https://github.com/divyangdodiya/friction-launcher/blob/main/LICENSE">Apache 2.0 license</a>
+      </nav>
+      <span>Made by Divyang Dodiya</span>
+    </div>
   </footer>
 </body>
 </html>
