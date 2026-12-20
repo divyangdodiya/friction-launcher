@@ -14,7 +14,12 @@ val ciVersionCode = providers.environmentVariable("VERSION_CODE").orNull?.toIntO
 
 android {
     namespace = "com.dd.friction"
-    compileSdk = 37
+    // Compose 1.13 libraries require API 37.1 to compile against. targetSdk is unchanged.
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.dd.friction"
